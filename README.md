@@ -14,9 +14,9 @@ Scroll down, swipe horizontally on a phone, click a name, or use the left and ri
 | --- | --- | --- |
 | Starter | Starter | https://starter.dinegrid.site/ |
 | Growth | Growth | https://growth.dinegrid.site/ |
-| Reserve | Growth | https://growth2.dinegrid.site/ |
+| Signature | Signature | https://signature.dinegrid.site/ |
 
-All three websites demonstrate The Brew Corner. Reserve is a display name based on the third site's Reserve branding. Signature has a live showcase at signature.dinegrid.site.
+All three websites demonstrate The Brew Corner, one per plan: Starter leads in pink, Growth stays in the middle in green, and Signature closes in golden yellow.
 
 The portfolio runs offline with local fonts, QR codes, food art and snapshots. The live sites need internet. The phone screens are captured previews of the public mobile pages using their delivered code and public data. Fonts, displayed hours and content can differ on the live sites. Replace images if the demos change.
 
@@ -42,4 +42,4 @@ A Monthly / Yearly toggle updates every card (yearly is the default). Below the 
 - assets/tasting.png is a transparent sheet of original café artwork. The local DM Sans and Bricolage Grotesque licenses are included.
 - The public website code runs only at its destination. No external scripts or remote fonts are loaded by the portfolio.
 
-Before publishing, confirm plan details and hello@dinegrid.site. The enquiry form opens an email draft for the visitor to send. It does not store submissions. For static hosting, publish index.html and the assets, css, js and docs folders together.
+Before publishing, confirm plan details and dinegridsupport@gmail.com. The enquiry form opens an email draft for the visitor to send. It does not store submissions. For static hosting, publish index.html and the assets, css, js and docs folders together.

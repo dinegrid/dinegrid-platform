@@ -1,15 +1,14 @@
-// The third website is another Growth design. Its showcase name comes from
-// the Reserve branding on its home screen. Signature has a live showcase at
-// signature.dinegrid.site.
+// Carousel order: Starter (pink) first, Growth in the middle, Signature
+// (golden yellow) last — Starter and Signature have swapped palettes.
 export const sites = [
   {
     id: "starter",
     name: "Starter",
     copy: "A tableside menu with QR ordering, guest Wi-Fi and feedback, all one tap away.",
-    base: "#ffcb56",
-    light: "#fff1c2",
-    accent: "#ff6937",
-    dark: "#32180a",
+    base: "#f4a2b9",
+    light: "#ffe3eb",
+    accent: "#ff625e",
+    dark: "#431529",
   },
   {
     id: "growth",
@@ -21,13 +20,13 @@ export const sites = [
     dark: "#162d22",
   },
   {
-    id: "growth2",
-    name: "Reserve",
-    copy: "The Growth plan in a darker palette, with a curated menu and live order tracking.",
-    base: "#f4a2b9",
-    light: "#ffe3eb",
-    accent: "#ff625e",
-    dark: "#431529",
+    id: "signature",
+    name: "Signature",
+    copy: "The luxury dark theme with a curated menu and live order tracking.",
+    base: "#ffcb56",
+    light: "#fff1c2",
+    accent: "#ff6937",
+    dark: "#32180a",
   },
 ];
 
@@ -64,7 +63,7 @@ export const plans = [
       "Table list & active order view",
       "/admin & /superadmin portals",
     ],
-    examples: [{ site: 1 }, { site: 2 }],
+    examples: [{ site: 1 }],
   },
   {
     id: "signature",
@@ -80,9 +79,7 @@ export const plans = [
       "Scarcity badges, Auto-86 & flash drops",
       "Table Floor Map & 1-click EOD CSV",
     ],
-    examples: [
-      { label: "Signature showcase", href: "https://signature.dinegrid.site/" },
-    ],
+    examples: [{ site: 2 }],
   },
 ];
 

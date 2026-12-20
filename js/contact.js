@@ -36,19 +36,19 @@ export function contact() {
   form.onsubmit = (e) => {
     e.preventDefault();
     location.href =
-      "mailto:hello@dinegrid.site?subject=DineGrid%20website%20enquiry&body=" +
+      "mailto:dinegridsupport@gmail.com?subject=DineGrid%20website%20enquiry&body=" +
       encodeURIComponent(brief());
   };
   form.querySelector("#copy").onclick = async () => {
     if (!form.reportValidity()) return;
     try {
       await navigator.clipboard.writeText(brief());
-      out.textContent = "Brief copied. Email it to hello@dinegrid.site.";
+      out.textContent = "Brief copied. Email it to dinegridsupport@gmail.com.";
     } catch {
       field.hidden = false;
       field.value = brief();
       field.select();
-      out.textContent = "Copy the selected text and email hello@dinegrid.site.";
+      out.textContent = "Copy the selected text and email dinegridsupport@gmail.com.";
     }
   };
 }

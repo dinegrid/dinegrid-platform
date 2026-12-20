@@ -313,16 +313,24 @@ function setBilling(mode) {
 billingButtons.forEach((b) => (b.onclick = () => setBilling(b.dataset.billing)));
 
 // Full capability matrix, rendered from the pricing sheet data.
+// Each cell carries data-plan so phones can render it as labelled card rows.
+const CMP_PLANS = ["Starter", "Growth", "Signature"];
 const tcell = (v, j) => {
   const g = j === 1 ? " g" : "";
+  const p = ' data-plan="' + CMP_PLANS[j] + '"';
+  const sr = '<span class="vh">' + CMP_PLANS[j] + ": </span>";
   if (v == null)
     return (
       '<td class="cmp-no' +
       g +
-      '"><span aria-hidden="true">—</span><span class="vh">Not included</span></td>'
+      '"' +
+      p +
+      '><span aria-hidden="true">—</span>' +
+      sr +
+      '<span class="vh">Not included</span></td>'
     );
-  if (v === "Included") return '<td class="cmp-yes' + g + '">Included</td>';
-  return '<td class="cmp-text' + g + '">' + v + "</td>";
+  if (v === "Included") return '<td class="cmp-yes' + g + '"' + p + ">" + sr + "Included</td>";
+  return '<td class="cmp-text' + g + '"' + p + ">" + sr + v + "</td>";
 };
 $("#compare-table").innerHTML =
   "<thead><tr>" +

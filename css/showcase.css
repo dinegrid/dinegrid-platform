@@ -141,7 +141,7 @@ h1 small {
   font-size: min(13.3vw, 23svh);
 }
 #stage[data-index="2"] h1 {
-  font-size: min(12.45vw, 21svh);
+  font-size: min(8.2vw, 15svh);
 }
 #intro {
   font-size: clamp(16px, 1.4vw, 24px);
@@ -287,6 +287,9 @@ h1 small {
   background: url(../assets/tasting.png) left center/300% 100% no-repeat;
   animation: float 5s ease-in-out infinite alternate;
 }
+.sprite-two {
+  display: none;
+}
 @keyframes float {
   from {
     transform: translateY(2%) rotate(-5deg);
@@ -294,6 +297,9 @@ h1 small {
   to {
     transform: translateY(-3%) rotate(2deg);
   }
+}
+[data-index="0"] .sprite {
+  background-position: right;
 }
 [data-index="1"] .sprite {
   background-position: center;
@@ -304,11 +310,26 @@ h1 small {
   bottom: -1%;
 }
 [data-index="2"] .sprite {
+  background-position: left;
+  position: absolute;
+  left: -4%;
+  bottom: 10%;
+  width: 64%;
+  height: 64%;
+}
+[data-index="2"] .sprite-two {
+  display: block;
   background-position: right;
+  left: auto;
+  right: -8%;
+  bottom: -3%;
+  width: 58%;
+  height: 58%;
+  animation-delay: 0.7s;
 }
 [data-index="2"] #food {
-  width: 49%;
-  left: 0;
+  width: 58%;
+  left: -6%;
 }
 .doodle {
   position: absolute;
@@ -444,6 +465,9 @@ h1 small {
     font-size: min(21vw, 12svh);
     margin: 1.3svh 0 0;
   }
+  #stage[data-index="2"] h1 {
+    font-size: min(15.5vw, 12svh);
+  }
   #visual {
     top: 47.5%;
     left: 50%;
@@ -502,6 +526,9 @@ h1 small {
   }
   #stage[data-index] h1 {
     font-size: 10svh;
+  }
+  #stage[data-index="2"] h1 {
+    font-size: min(15.5vw, 9svh);
   }
   #visual {
     width: 43svh;
