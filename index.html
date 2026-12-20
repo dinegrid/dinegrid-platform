@@ -9,7 +9,7 @@
     <title>DineGrid — Café website portfolio</title>
     <meta
       name="description"
-      content="Explore three mobile websites made for The Brew Corner, step inside a live 3D café scene, compare DineGrid plans and request a café website preview."
+      content="Explore three mobile websites made for The Brew Corner, compare DineGrid plans and request a café website preview."
     />
     <meta name="theme-color" content="#ffcb56" />
     <script>
@@ -24,7 +24,6 @@
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/showcase.css" />
-    <link rel="stylesheet" href="css/lab.css" />
     <link rel="stylesheet" href="css/details.css" />
     <script type="module" src="js/app.js"></script>
   </head>
@@ -36,7 +35,7 @@
       >
       <nav aria-label="Main">
         <a href="#work" aria-current="location">Work</a
-        ><a href="#lab">3D Lab</a><a href="#plans">Plans</a
+        ><a href="#plans">Plans</a>
         ><a href="#faq">FAQ</a>
       </nav>
       <button
@@ -169,83 +168,12 @@
               ><button id="next" aria-label="Next website">→</button>
             </div>
             <div id="picker" role="group" aria-label="Select website"></div>
-            <a id="scroll" href="#lab">Scroll to explore <span>↓</span></a>
+            <a id="scroll" href="#plans">Scroll to explore <span>↓</span></a>
           </div>
         </section>
       </div>
 
-      <section id="lab" aria-label="DineGrid Premium 3D Lab">
-        <div
-          class="lab-pin"
-          tabindex="0"
-          role="group"
-          aria-label="Interactive 3D cup. Drag, or use the left and right arrow keys, to spin it."
-        >
-          <canvas id="lab-canvas" aria-hidden="true"></canvas>
-          <div class="lab-fallback" aria-hidden="true">
-            <svg viewBox="0 0 480 480" fill="none">
-              <defs>
-                <radialGradient id="lfg" cx="50%" cy="48%" r="50%">
-                  <stop offset="0" stop-color="#9a612c" stop-opacity=".95" />
-                  <stop offset=".55" stop-color="#5d3619" stop-opacity=".5" />
-                  <stop offset="1" stop-color="#3a2112" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="lfc" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f7bf5c" />
-                  <stop offset=".55" stop-color="#e39a35" />
-                  <stop offset="1" stop-color="#b36c1b" />
-                </linearGradient>
-              </defs>
-              <circle cx="240" cy="236" r="212" fill="url(#lfg)" />
-              <ellipse cx="240" cy="406" rx="176" ry="27" fill="#000" opacity=".45" />
-              <ellipse cx="240" cy="392" rx="162" ry="25" fill="#efe2cc" />
-              <ellipse cx="240" cy="388" rx="132" ry="17" fill="#f9f0e2" />
-              <path
-                d="M150 226h180l-17 122c-2 14-13 24-27 24h-92c-14 0-25-10-27-24z"
-                fill="url(#lfc)"
-              />
-              <path
-                d="M330 250c48 2 64 34 53 64-10 26-36 37-64 32"
-                stroke="url(#lfc)"
-                stroke-width="21"
-                stroke-linecap="round"
-              />
-              <ellipse cx="240" cy="226" rx="90" ry="22" fill="#fbf3e6" />
-              <ellipse cx="240" cy="229" rx="76" ry="15" fill="#5b3118" />
-              <path
-                d="M240 238c-3-3-18-11-18-22a9.5 9.5 0 0 1 18-4 9.5 9.5 0 0 1 18 4c0 11-15 19-18 22z"
-                fill="#f9eedb"
-              />
-              <g stroke="#fff" stroke-linecap="round" opacity=".34">
-                <path d="M206 202c-14-22 12-38-2-62s8-40 8-40" stroke-width="10" />
-                <path d="M240 196c-12-18 10-34-2-54s6-30 6-30" stroke-width="8" opacity=".7" />
-                <path d="M272 204c14-22-12-38 2-62s-8-38-8-38" stroke-width="10" opacity=".8" />
-              </g>
-            </svg>
-          </div>
-          <div class="lab-head">
-            <div class="meta"><i></i> DineGrid Premium <span></span> 3D Lab</div>
-            <div class="lab-live"><b></b> Live WebGL</div>
-          </div>
-          <div class="lab-copy">
-            <div class="lab-steps" id="lab-steps"></div>
-          </div>
-          <div class="lab-foot">
-            <div class="lab-rail" aria-hidden="true">
-              <span class="lab-seg"><i></i></span>
-              <span class="lab-seg"><i></i></span>
-              <span class="lab-seg"><i></i></span>
-              <span class="lab-seg"><i></i></span>
-            </div>
-            <div class="lab-controls">
-              <div class="glazes" id="glazes" role="group" aria-label="Glaze colour"></div>
-              <span class="lab-hint">Drag to spin <i>↔</i></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="plans" class="paper">
+            <section id="plans" class="paper">
         <div class="meta" data-reveal><i></i> DineGrid plans &amp; pricing</div>
         <div class="plans-title">
           <h2 data-reveal>Pick your setup.</h2>
@@ -272,14 +200,14 @@
             <h3>Compare every feature.</h3>
             <p>
               Monthly prices shown. On yearly billing the effective monthly
-              price is ₹250 for Starter, ₹500 for Growth and ₹750 for Premium.
+              price is ₹250 for Starter, ₹500 for Growth and ₹750 for Signature.
             </p>
           </div>
           <div
             class="cmp-scroll"
             tabindex="0"
             role="region"
-            aria-label="Full feature comparison across Starter, Growth and Premium. Scroll horizontally to see every plan."
+            aria-label="Full feature comparison across Starter, Growth and Signature. Scroll horizontally to see every plan."
           >
             <table class="cmp" id="compare-table"></table>
           </div>
@@ -313,9 +241,9 @@
             <p>
               Starter is ₹899 a month, or ₹2,999 a year (₹250 a month
               effective). Growth is ₹1,499 a month, or ₹5,999 a year (₹500
-              effective). Premium, which adds the interactive 3D dish showcase
-              and white-label styling, is ₹1,999 a month, or ₹8,999 a year
-              (₹750 effective). All prices are in INR.
+              effective). Signature, which adds the 3-Theme Studio Switcher
+              and lazy-loaded 3D dish previews, is ₹1,999 a month, or ₹8,999 a
+              year (₹750 effective). All prices are in INR.
             </p>
           </details>
           <details>
@@ -329,9 +257,19 @@
           <details>
             <summary>What is the 3D dish showcase?</summary>
             <p>
-              Premium adds an interactive 3D dish showcase (.glb viewer) so
-              guests can look at a dish from every side before ordering. The 3D
-              Lab above is a live sample of the same real-time WebGL approach.
+              Signature adds lazy-loaded interactive 3D dish previews so guests
+              can look at a dish from every side before ordering. See a live
+              showcase at signature.dinegrid.site.
+            </p>
+          </details>
+          <details>
+            <summary>Can Signature really switch themes live?</summary>
+            <p>
+              Yes. In /admin → Settings, one tap switches every guest device
+              between three presets — Warm Alabaster &amp; Brushed Brass (light
+              editorial), Pure Jet Black &amp; Champagne (monochrome dark) and
+              Obsidian &amp; Liquid Gold (velvet dark gold) — instantly, with no
+              code deployments.
             </p>
           </details>
           <details>
@@ -399,7 +337,7 @@
           >Plan<select name="Plan">
             <option>Starter</option>
             <option>Growth</option>
-            <option>Premium</option>
+            <option>Signature</option>
             <option>Help me choose</option>
           </select></label
         >

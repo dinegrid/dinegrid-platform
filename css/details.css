@@ -162,52 +162,52 @@ h2 {
   background: #ffd369;
   animation: pulse 2.2s infinite;
 }
-/* Premium card — dark studio treatment */
-.plan--premium {
+/* Signature card — dark studio treatment */
+.plan--signature {
   background:
     radial-gradient(120% 90% at 88% 0%, #3d2514 0%, #1d110a 55%, #130b07 100%);
   color: #f8ecdc;
   box-shadow: inset 0 0 0 1px #ffffff1a;
 }
-.plan--premium:hover {
+.plan--signature:hover {
   box-shadow:
     inset 0 0 0 1px #ffd3694d,
     0 34px 70px -24px #120b0780;
 }
-.plan--premium h3 {
+.plan--signature h3 {
   color: #fff3df;
 }
-.plan--premium .meta {
+.plan--signature .meta {
   color: #ffd369;
 }
-.plan--premium .meta i {
+.plan--signature .meta i {
   background: #ffd369;
 }
-.plan--premium .plan-badge {
+.plan--signature .plan-badge {
   color: #ffd369;
   background: #ffd36914;
   border: 1px solid #ffd36959;
 }
-.plan--premium p,
-.plan--premium .examples {
+.plan--signature p,
+.plan--signature .examples {
   color: #e9d5c0d4;
 }
-.plan--premium li {
+.plan--signature li {
   border-color: #ffffff24;
   color: #f8ecdc;
 }
-.plan--premium li:before {
+.plan--signature li:before {
   color: #ffd369;
 }
-.plan--premium .cta {
+.plan--signature .cta {
   background: #ffd369;
   color: #24130a;
 }
-.plan--premium .cta:hover {
+.plan--signature .cta:hover {
   background: #ffe49a;
   box-shadow: 0 10px 28px #ffd36933;
 }
-.plan--premium .examples {
+.plan--signature .examples {
   padding-bottom: 12px;
 }
 h3 {
@@ -226,7 +226,7 @@ h3 {
   color: #4a3423;
   max-width: 30ch;
 }
-.plan--premium .plan-for {
+.plan--signature .plan-for {
   color: #e9d5c0d4;
 }
 /* Price block */
@@ -291,23 +291,23 @@ h3 {
   box-shadow: inset 0 0 0 1px #29170d33;
   white-space: normal;
 }
-.plan--premium .plan-price {
+.plan--signature .plan-price {
   border-color: #ffffff24;
 }
-.plan--premium .price-main {
+.plan--signature .price-main {
   color: #fff3df;
 }
-.plan--premium .price-main .per {
+.plan--signature .price-main .per {
   color: #e9d5c0b8;
 }
-.plan--premium .price-sub .eff {
+.plan--signature .price-sub .eff {
   color: #f8ecdc;
 }
-.plan--premium .price-sub .save {
+.plan--signature .price-sub .save {
   background: #ffd369;
   color: #24130a;
 }
-.plan--premium .price-sub .save--ghost {
+.plan--signature .price-sub .save--ghost {
   background: transparent;
   color: #e9d5c0cc;
   box-shadow: inset 0 0 0 1px #ffffff33;
@@ -429,7 +429,7 @@ li:before {
   color: #e9d5c0b8;
 }
 .cmp thead th.g {
-  background: #8b6432;
+  background: #77522a;
   color: #fff6e4;
 }
 .cmp thead th.g span,

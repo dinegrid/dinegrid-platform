@@ -94,14 +94,14 @@ the active scene, keep meaning in the DOM, and recover from context loss.
 | Finding | Implementation |
 | --- | --- |
 | One scroll progress, no hijacking | `js/app.js` maps `scrollY` to hero choreography; `js/lab.js` maps the section's progress `0..1` to camera keyframe tracks. Native scrolling throughout. |
-| Pinned beats | `#lab` is `440svh` with a sticky `.lab-pin` and four copy beats: Real-time 3D → Exploded view → Your glaze → Premium. |
+| Pinned beats | `#lab` is `440svh` with a sticky `.lab-pin` and four copy beats: Real-time 3D → Exploded view → Your glaze → Signature. |
 | Hero reveal + living atmosphere | `js/atmosphere.js` renders a domain-warped fbm "liquid light" field behind the hero (`#atmo`). It tweens palette on site change, brightens with scroll energy and follows the pointer. The original CSS wash/halo remain as the fallback. |
 | Turntable + exploded view + live configurator | `js/lab.js` uses raw WebGL (no Three.js) and one fragment shader to raymarch a glazed cup, saucer, coffee disc with heart latte art, five orbiting beans and screen-space steam. The cup's outside carries a photographic coffee wrap (UV-mapped from local artwork, mirrored at the seam, blended into the selected glaze). Scroll orbits the camera, lifts the coffee disc and drops the saucer/beans, then reassembles. Drag (or ←/→ keys) spins the cup; three glaze swatches (Amber, Matcha, Rose) re-skin the ceramic live. |
 | Meaning stays in HTML | Step copy, plan details, FAQ and calls to action are semantic markup. The canvas is `aria-hidden`; steps are real headings and paragraphs; the draggable region is a labelled, focusable group. |
 | Cap the pixels, render only what's visible | Lab renders at ~0.64× DPR (1.5 max), capped at 960 px wide, with adaptive downscaling if average frame time exceeds 30 ms. Atmosphere renders at 0.62× (0.72× on small screens). Both pause off-screen via IntersectionObserver and on tab hide. |
 | Progressive enhancement | No WebGL or a lost context: the lab falls back to an inline SVG cup with a "Static preview" badge while the scroll beats keep working; the hero falls back to the CSS wash. Verified with WebGL disabled. |
 | Reduced motion | A single still frame is drawn per scroll position; no idle rAF loop, no steam animation; hero letter animation, reveals, ticker and tilt are disabled. Verified with an emulated `prefers-reduced-motion: reduce`. |
-| Playful micro-interactions with restraint | Plans get a mouse-only 3D tilt with soft glare; the Premium card gets a dark studio treatment that echoes the 3D Lab. Touch devices skip tilt. |
+| Playful micro-interactions with restraint | Plans get a mouse-only 3D tilt with soft glare; the Signature card gets a dark studio treatment that echoes the 3D Lab. Touch devices skip tilt. |
 | Secondary polish | Top reading-progress hairline, dark header theme over the lab, scroll reveals, height-animated FAQ accordion, footer marquee ticker. |
 
 ## 5. Verification snapshot

@@ -1,13 +1,10 @@
-import { sites, plans, lab, compare } from "./content.js";
+import { sites, plans, compare } from "./content.js";
 import { contact } from "./contact.js";
 import { initAtmosphere } from "./atmosphere.js";
-import { initLab } from "./lab.js";
 import { initReveals, initProgress, initTilt, initAccordion } from "./motion.js";
 
 const $ = (q) => document.querySelector(q);
 const stage = $("#stage");
-const work = $("#work");
-const labSection = $("#lab");
 const plansSection = $("#plans");
 const faqSection = $("#faq");
 const header = $("header");
@@ -135,7 +132,6 @@ function sync() {
 
   // Which chapter sits under the header?
   const y = scrollY + header.offsetHeight * 0.55;
-  const workEnd = work.offsetTop + work.offsetHeight;
   const plansTop = plansSection.offsetTop;
   const faqTop = faqSection.offsetTop;
   const footTop = faqTop + faqSection.offsetHeight;
@@ -143,15 +139,12 @@ function sync() {
   let active = 0;
   if (y >= footTop) {
     zone = "dark";
-    active = 3;
+    active = 2;
   } else if (y >= faqTop) {
     zone = "paper";
-    active = 3;
+    active = 2;
   } else if (y >= plansTop) {
     zone = "paper";
-    active = 2;
-  } else if (y >= workEnd - 1) {
-    zone = "dark";
     active = 1;
   }
   if (zone !== lastZone) {
@@ -236,7 +229,7 @@ function priceMarkup(p, mode) {
 
 $("#tiers").innerHTML = plans
   .map((p, i) => {
-    const premium = p.id === "premium";
+    const signature = p.id === "signature";
     const examples = p.examples
       .map((ex) =>
         ex.site != null
@@ -245,12 +238,19 @@ $("#tiers").innerHTML = plans
             '" target="_blank" rel="noopener">' +
             sites[ex.site].name +
             " demo ↗</a>"
-          : '<a href="' + ex.href + '">' + ex.label + " ↑</a>",
+          : '<a href="' +
+            ex.href +
+            '"' +
+            (ex.href.startsWith("http") ? ' target="_blank" rel="noopener"' : "") +
+            ">" +
+            ex.label +
+            (ex.href.startsWith("http") ? " ↗" : " ↑") +
+            "</a>",
       )
       .join("");
     return (
       '<article class="plan' +
-      (premium ? " plan--premium" : "") +
+      (signature ? " plan--signature" : "") +
       '" data-plan="' +
       p.id +
       '" data-reveal style="' +
@@ -329,7 +329,7 @@ $("#compare-table").innerHTML =
   '<th scope="col">Capability</th>' +
   '<th scope="col"><b>Starter</b><span>₹899/mo</span></th>' +
   '<th scope="col" class="g"><b>Growth <em>Flagship</em></b><span>₹1,499/mo</span></th>' +
-  '<th scope="col"><b>Premium</b><span>₹1,999/mo</span></th>' +
+  '<th scope="col"><b>Signature</b><span>₹1,999/mo</span></th>' +
   "</tr></thead>" +
   compare
     .map(
@@ -354,66 +354,11 @@ $("#compare-table").innerHTML =
     )
     .join("");
 
-/* ------------------------------------------------------------------ *
- *  Premium 3D Lab copy + controls
- * ------------------------------------------------------------------ */
-const total = lab.steps.length;
-$("#lab-steps").innerHTML = lab.steps
-  .map(
-    (s, i) =>
-      '<article class="lab-step' +
-      (i === 0 ? " is-active" : "") +
-      '"><div class="lab-num"><b>0' +
-      (i + 1) +
-      " / 0" +
-      total +
-      "</b> " +
-      s.tag +
-      "</div><h2>" +
-      s.title +
-      "</h2><p>" +
-      s.copy +
-      "</p>" +
-      (s.cta
-        ? '<button class="cta" data-talk="' +
-          (s.talk || "Premium") +
-          '">' +
-          s.cta +
-          ' <span class="ne"></span></button>'
-        : "") +
-      "</article>",
-  )
-  .join("");
-$("#glazes").innerHTML =
-  '<span class="glaze-label">Glaze</span>' +
-  lab.glazes
-    .map(
-      (g, i) =>
-        '<button class="glaze" type="button" style="--g:' +
-        g.color +
-        '" data-glaze="' +
-        g.color +
-        '" data-name="' +
-        g.name +
-        '" aria-label="' +
-        g.name +
-        ' glaze" title="' +
-        g.name +
-        '" aria-pressed="' +
-        (i === 0) +
-        '"></button>',
-    )
-    .join("") +
-  '<output class="glaze-name">' +
-  lab.glazes[0].name +
-  "</output>";
-
 contact();
 
 /* ------------------------------------------------------------------ *
  *  Motion systems
  * ------------------------------------------------------------------ */
-initLab(labSection, reduced);
 initReveals(document);
 initTilt(document);
 initProgress();
