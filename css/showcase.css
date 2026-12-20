@@ -1,0 +1,642 @@
+#work {
+  height: 300svh;
+  position: relative;
+}
+#stage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--dark);
+  background: var(--base);
+  transition:
+    background 0.65s,
+    color 0.4s;
+}
+.wash,
+.halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition:
+    background 0.65s,
+    opacity 0.8s ease;
+}
+/* Living "liquid light" canvas rendered behind the showcase */
+#atmo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -3;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+#stage.gl-ready #atmo {
+  opacity: 1;
+}
+#stage.gl-ready .wash,
+#stage.gl-ready .halo {
+  opacity: 0;
+}
+.wash {
+  z-index: -2;
+  background: var(--light);
+  mask-image: linear-gradient(160deg, black 2%, #0008 34%, transparent 82%);
+  transition: background 0.65s;
+}
+.halo {
+  z-index: -1;
+  background: radial-gradient(ellipse at 69% 44%, #fff8 0%, transparent 46%);
+  animation: breathe 8s alternate infinite ease-in-out;
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.27) translateX(-7%);
+  }
+}
+.copy {
+  position: absolute;
+  top: 48%;
+  left: 6.3vw;
+  transform: translateY(-50%);
+  width: 53%;
+  z-index: 2;
+  pointer-events: none;
+}
+.copy a,
+.copy button {
+  pointer-events: auto;
+}
+h1 {
+  font:
+    800 min(14.2vw, 24.5svh)/0.95 Grotesque,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.059em;
+  margin: 2.6svh 0 3svh -0.048em;
+}
+h1 small {
+  font: inherit;
+  color: var(--accent);
+  transition: color 0.4s;
+}
+/* Kinetic title: every letter is its own little actor */
+#name .ch {
+  display: inline-block;
+  animation: chIn 0.78s cubic-bezier(0.2, 0.77, 0.15, 1) both;
+  animation-delay: calc(var(--i) * 42ms);
+}
+#name .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes chIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.34em) rotate(4deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* First-load entrance choreography */
+.enter {
+  animation: riseIn 0.9s cubic-bezier(0.2, 0.77, 0.15, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.enter-visual {
+  animation: visualIn 1.25s cubic-bezier(0.2, 0.77, 0.15, 1) both;
+  animation-delay: 0.12s;
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes visualIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%) scale(0.92) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+#stage[data-index="1"] h1 {
+  font-size: min(13.3vw, 23svh);
+}
+#stage[data-index="2"] h1 {
+  font-size: min(12.45vw, 21svh);
+}
+#intro {
+  font-size: clamp(16px, 1.4vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  max-width: min(34vw, 23em);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2.6vw;
+  margin-top: 4.6svh;
+}
+.compare {
+  font-weight: 700;
+  font-size: 15px;
+  gap: 8px;
+}
+.compare span {
+  font: 21px Arial;
+}
+#visual {
+  position: absolute;
+  left: 74%;
+  top: 49%;
+  width: min(45vw, 76svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  perspective: 1600px;
+}
+.orbit {
+  width: 100%;
+  height: 100%;
+  opacity: 0.17;
+  overflow: visible;
+  animation: orbit 30s infinite linear;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--x, 0deg)) rotateX(var(--y, 0deg));
+  transition: transform 0.36s ease-out;
+}
+#phone {
+  position: absolute;
+  left: 29%;
+  top: 6%;
+  width: 41%;
+  aspect-ratio: 0.478;
+  display: block;
+  transform: rotateZ(calc(10deg + var(--turn, 0deg)))
+    rotateY(calc(-13deg + var(--yaw, 0deg))) rotateX(6deg);
+  transform-style: preserve-3d;
+  animation: levitate 6s infinite alternate ease-in-out;
+  filter: drop-shadow(2.5vw 4.4vw 2vw #47170039);
+}
+@keyframes levitate {
+  from {
+    translate: 0 -1.1%;
+  }
+  to {
+    translate: 0 1.1%;
+  }
+}
+.glass,
+.side {
+  position: absolute;
+  inset: 0;
+  border-radius: 16%/7.65%;
+  background: linear-gradient(
+    112deg,
+    #e1deda,
+    #524e4c 10%,
+    #f1efec 30%,
+    #645d56 42%,
+    #131210 65%,
+    #efebe4
+  );
+  padding: 3.4%;
+  box-shadow: inset 0 0 0 1px #0009;
+}
+.side {
+  transform: translate(-2.6%, 0.38%);
+  background: linear-gradient(
+    #282421,
+    #e0d8ca 8%,
+    #4b4541 14%,
+    #a29e91 32%,
+    #3e3831 86%,
+    #e6ddcc 94%,
+    #38322e
+  );
+}
+.side:after {
+  content: "";
+  position: absolute;
+  left: -0.5%;
+  top: 24%;
+  width: 1.4%;
+  height: 9%;
+  border-radius: 3px;
+  background: #373430;
+  box-shadow: 0 4vh #35322e;
+}
+.glass:before {
+  position: absolute;
+  inset: 1.1% 1.9%;
+  border-radius: 15%/7.3%;
+  content: "";
+  background: #090806;
+}
+.glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  border-radius: 14%/6.8%;
+  display: block;
+}
+#food {
+  position: absolute;
+  left: -3%;
+  bottom: 0;
+  width: 53%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(6px 22px 14px #5d200030);
+  transform: translate(
+      calc(var(--dx, 0px) + var(--fly, 0%)),
+      calc(var(--dy, 0px) + var(--rise, 0%))
+    )
+    rotate(var(--twist, 0deg));
+}
+.sprite {
+  width: 100%;
+  height: 100%;
+  background: url(../assets/tasting.png) left center/300% 100% no-repeat;
+  animation: float 5s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(2%) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-3%) rotate(2deg);
+  }
+}
+[data-index="1"] .sprite {
+  background-position: center;
+}
+[data-index="1"] #food {
+  width: 57%;
+  left: -8%;
+  bottom: -1%;
+}
+[data-index="2"] .sprite {
+  background-position: right;
+}
+[data-index="2"] #food {
+  width: 49%;
+  left: 0;
+}
+.doodle {
+  position: absolute;
+  left: 12%;
+  top: 6%;
+  width: 14%;
+  transform: rotate(15deg);
+}
+#seal {
+  position: absolute;
+  right: 7%;
+  top: 12%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 5px 12px #4823041c;
+  transition: transform 0.4s;
+}
+#seal:hover {
+  transform: scale(1.13);
+}
+#seal svg {
+  width: 100%;
+  fill: currentColor;
+  font:
+    700 10px DM,
+    sans-serif;
+  letter-spacing: 1px;
+  animation: orbit 22s linear infinite;
+}
+#seal .ne {
+  position: absolute;
+  width: 27%;
+  height: 27%;
+}
+#seal .ne:before {
+  border-width: 4px;
+}
+#seal .ne:after {
+  height: 4px;
+}
+.deck {
+  position: absolute;
+  bottom: 4.5svh;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.step {
+  display: flex;
+  gap: 10px;
+}
+.step button {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid;
+  font: 26px Arial;
+}
+.step button:hover {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+#picker {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.8vw;
+}
+#picker button {
+  border-bottom: 2px solid #29170d36;
+  padding: 10px 0 12px;
+  font-size: 15px;
+  min-width: 10vw;
+  justify-content: flex-start;
+}
+#picker button[aria-pressed="true"] {
+  border-color: currentColor;
+  font-weight: 700;
+}
+#picker span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+#scroll {
+  font-size: 13px;
+  gap: 12px;
+}
+#scroll span {
+  font: 20px Arial;
+}
+@media (min-aspect-ratio: 2/1) {
+  #visual {
+    left: 70%;
+    width: 69svh;
+    top: 49%;
+  }
+  h1,
+  #stage[data-index] h1 {
+    font-size: 20svh;
+  }
+  #intro {
+    font-size: 3svh;
+  }
+  .actions {
+    margin-top: 3svh;
+  }
+  .step button,
+  .actions .cta {
+    height: 43px;
+  }
+  .step button {
+    width: 43px;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .copy {
+    inset: 11svh 0 auto;
+    width: auto;
+    transform: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #stage[data-index] h1 {
+    font-size: min(21vw, 12svh);
+    margin: 1.3svh 0 0;
+  }
+  #visual {
+    top: 47.5%;
+    left: 50%;
+    width: min(94vw, 46svh);
+  }
+  #intro,
+  .actions {
+    position: absolute;
+    top: 59svh;
+    margin: 0;
+  }
+  #intro {
+    font-size: clamp(14px, 1.9svh, 20px);
+    width: 90vw;
+    max-width: 26em;
+    line-height: 1.32;
+  }
+  .actions {
+    top: 67.5svh;
+    gap: 6vw;
+  }
+  .compare {
+    font-size: 14px;
+  }
+  #scroll {
+    display: none;
+  }
+  .deck {
+    bottom: 2.4svh;
+  }
+  .step {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .step button {
+    height: 42px;
+    width: 42px;
+    font-size: 21px;
+  }
+  #picker {
+    gap: 3vw;
+  }
+  #picker button {
+    min-width: auto;
+    font-size: 13px;
+    padding: 8px 0;
+    gap: 4px;
+  }
+  #picker span {
+    display: none;
+  }
+}
+@media (max-height: 725px) and (max-aspect-ratio: 11/10) {
+  .copy {
+    top: 12svh;
+  }
+  #stage[data-index] h1 {
+    font-size: 10svh;
+  }
+  #visual {
+    width: 43svh;
+    top: 46%;
+  }
+  #intro {
+    top: 56svh;
+    font-size: 13px;
+  }
+  .actions {
+    top: 65svh;
+  }
+  .deck {
+    bottom: 1.7svh;
+  }
+  .actions .cta {
+    height: 39px;
+  }
+}
+@media (max-height: 510px) and (min-aspect-ratio: 11/10) {
+  header {
+    height: 56px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand img {
+    width: 24px;
+  }
+  .contact,
+  nav a {
+    height: 32px;
+    font-size: 12px;
+  }
+  h1,
+  #stage[data-index] h1 {
+    font-size: 18svh;
+    margin: 1.6svh 0;
+  }
+  .meta {
+    font-size: 9px;
+  }
+  #intro {
+    max-width: 38vw;
+    font-size: 13px;
+  }
+  .copy {
+    top: 49%;
+  }
+  .step button {
+    height: 34px;
+    width: 34px;
+    font-size: 16px;
+  }
+  .deck {
+    bottom: 2svh;
+  }
+  #visual {
+    width: 67svh;
+    top: 48%;
+  }
+  .actions {
+    margin-top: 2svh;
+  }
+  .actions .cta {
+    height: 36px;
+    font-size: 12px;
+    padding: 0 14px;
+  }
+  .compare {
+    font-size: 12px;
+  }
+  .deck #scroll {
+    font-size: 0;
+  }
+  .deck #picker button {
+    font-size: 12px;
+  }
+}
+.scan {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  margin-left: calc(10px - 2.6vw);
+}
+.scan svg {
+  width: 22px;
+}
+.scan:hover {
+  background: #fff8;
+}
+#qr {
+  text-align: center;
+  width: min(88vw, 390px);
+}
+#qr h2 {
+  margin: 35px 0 8px;
+}
+#qr img {
+  display: block;
+  width: 88%;
+  height: auto;
+  margin: 12px auto;
+}
+#qr a {
+  font-size: 15px;
+  text-decoration: underline;
+}
+@media (max-aspect-ratio: 11/10), (max-width: 900px), (max-height: 520px) {
+  .scan {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-width: 800px) {
+  .actions {
+    gap: 15px;
+  }
+  .cta {
+    font-size: 13px;
+    padding: 0 15px;
+    gap: 14px;
+  }
+  .compare {
+    font-size: 13px;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (min-width: 901px) and (max-width: 1050px) {
+  .actions .cta {
+    padding: 0 21px;
+    gap: 15px;
+  }
+}
+@media (max-height: 610px) and (max-aspect-ratio: 11/10) {
+  header {
+    height: 56px;
+  }
+}
